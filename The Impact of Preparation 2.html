@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Assessment Center Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#C00000]">The Impact of Preparation</h1>
+            <p class="text-lg text-[#58508d] mt-2">A clear correlation between preparation and success. in Talent Assessment Center.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-4xl font-bold text-[#003f5c] mb-6 text-center">Assessment Pass Rates</h2>
+                <h2 class="text-2xl font-bold text-[#C00000] mb-4 text-center">Prepared vs. Unprepared</h2>
+                <p class="text-center text-gray-600 mb-6">The data clearly shows that employees who participated in our preparation program performed significantly better in the assessment center. We had a total of 85 attendees, with 44 prepared and 41 unprepared.</p>
+                <div class="chart-container">
+                    <canvas id="overallChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#C00000] mb-4 text-center">Pass Rates by Job Band</h2>
+                <p class="text-center text-gray-600 mb-6">A detailed look at the preparation impact, comparing pass rates across different job bands.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold text-[#003f5c] mb-4 text-center">Professionals</h3>
+                        <div class="chart-container">
+                            <canvas id="professionalsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold text-[#003f5c] mb-4 text-center">Senior Professionals</h3>
+                        <div class="chart-container">
+                            <canvas id="seniorProfessionalsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold text-[#003f5c] mb-4 text-center">Management</h3>
+                        <div class="chart-container">
+                            <canvas id="managementChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold text-[#003f5c] mb-4 text-center">Senior Management</h3>
+                        <div class="chart-container">
+                            <canvas id="seniorManagementChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#C00000] mb-6 text-center">Strategic Business Impact</h2>
+                <p class="text-center text-gray-600 mb-8">The insights from the assessment are vital for driving key talent management and business decisions.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#ffa600]">➔</div>
+                        <h3 class="text-lg font-semibold text-[#003f5c]">Informed Promotions</h3>
+                        <p class="text-gray-600">Make data-driven decisions on promotions and salary increases based on demonstrated capabilities.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#ffa600]">🎯</div>
+                        <h3 class="text-lg font-semibold text-[#003f5c]">Targeted Development</h3>
+                        <p class="text-gray-600">Create focused Personal Development Plans (PDPs) to address specific skill and competency gaps.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#ffa600]">🚀</div>
+                        <h3 class="text-lg font-semibold text-[#003f5c]">Leadership Pipeline</h3>
+                        <p class="text-gray-600">Identify and nurture the next generation of leaders within the organization.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#ffa600]">🤝</div>
+                        <h3 class="text-lg font-semibold text-[#003f5c]">Employee Retention</h3>
+                        <p class="text-gray-600">Increase retention of high-potential employees by investing in their growth and development.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#ffa600]">🔍</div>
+                        <h3 class="text-lg font-semibold text-[#003f5c]">Identify Challenges</h3>
+                        <p class="text-gray-600">Diagnose underlying work environment or cultural challenges that may impact performance.</p>
+                    </div>
+                     <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="text-4xl mb-3 text-[#ffa600]">📈</div>
+                        <h3 class="text-lg font-semibold text-[#003f5c]">Boost Performance</h3>
+                        <p class="text-gray-600">Directly translate investment in talent into measurable performance improvements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+				<h2 class="text-2xl font-bold text-[#C00000] mb-6 text-center">Maximizing Our Talent Investment</h2>
+                 <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <div class="text-center p-6 border-2 border-[#ffa600] rounded-lg">
+                        <div class="text-5xl mb-4">💡</div>
+                        <h3 class="text-xl font-semibold text-[#003f5c]">HiPo Retention Strategies</h3>
+                        <p class="text-gray-600 mt-2">Develop and implement customized strategies to retain our top-performing, high-potential employees.</p>
+                    </div>
+                    <div class="text-center p-6 border-2 border-[#bc5090] rounded-lg">
+                        <div class="text-5xl mb-4">📝</div>
+                        <h3 class="text-xl font-semibold text-[#003f5c]">Personalized Development Plans</h3>
+                        <p class="text-gray-600 mt-2">Create and deploy customized PDPs to address identified competency gaps and accelerate growth.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="text-center mt-10 py-4 border-t">
+            <p class="text-gray-600">&copy; 2025 El-Sewedy Wire & Cable | Talent Management Team | Ahmed Azmy</p>
+        </footer>
+    </div>
+
+    <script>
+        const overallChartRawData = {
+            passPrepared: 33,
+            failPrepared: 11,
+            passUnprepared: 16,
+            failUnprepared: 25
+        };
+        const overallChartData = {
+            passPrepared: (overallChartRawData.passPrepared / (overallChartRawData.passPrepared + overallChartRawData.failPrepared)) * 100,
+            failPrepared: (overallChartRawData.failPrepared / (overallChartRawData.passPrepared + overallChartRawData.failPrepared)) * 100,
+            passUnprepared: (overallChartRawData.passUnprepared / (overallChartRawData.passUnprepared + overallChartRawData.failUnprepared)) * 100,
+            failUnprepared: (overallChartRawData.failUnprepared / (overallChartRawData.passUnprepared + overallChartRawData.failUnprepared)) * 100,
+        };
+
+        const professionalsData = {
+            passPrepared: (5 / (5 + 1)) * 100,
+            failPrepared: (1 / (5 + 1)) * 100,
+            passUnprepared: (1 / (1 + 3)) * 100,
+            failUnprepared: (3 / (1 + 3)) * 100
+        };
+        const professionalsRawData = {
+            passPrepared: 5,
+            failPrepared: 1,
+            passUnprepared: 1,
+            failUnprepared: 3
+        };
+
+        const seniorProfessionalsData = {
+            passPrepared: (23 / (23 + 10)) * 100,
+            failPrepared: (10 / (23 + 10)) * 100,
+            passUnprepared: (5 / (5 + 18)) * 100,
+            failUnprepared: (18 / (5 + 18)) * 100
+        };
+        const seniorProfessionalsRawData = {
+            passPrepared: 23,
+            failPrepared: 10,
+            passUnprepared: 5,
+            failUnprepared: 18
+        };
+
+        const managementData = {
+            passPrepared: (4 / (4 + 0)) * 100,
+            failPrepared: (0 / (4 + 0)) * 100,
+            passUnprepared: (4 / (4 + 4)) * 100,
+            failUnprepared: (4 / (4 + 4)) * 100
+        };
+        const managementRawData = {
+            passPrepared: 4,
+            failPrepared: 0,
+            passUnprepared: 4,
+            failUnprepared: 4
+        };
+
+        const seniorManagementData = {
+            passPrepared: (1 / (1 + 0)) * 100,
+            failPrepared: (0 / (1 + 0)) * 100,
+            passUnprepared: (6 / (6 + 0)) * 100,
+            failUnprepared: (0 / (6 + 0)) * 100
+        };
+        const seniorManagementRawData = {
+            passPrepared: 1,
+            failPrepared: 0,
+            passUnprepared: 6,
+            failUnprepared: 0
+        };
+
+        function createOverallChart() {
+            const overallChartCtx = document.getElementById('overallChart').getContext('2d');
+            new Chart(overallChartCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Prepared Employees', 'Unprepared Employees'],
+                    datasets: [{
+                        label: 'Passed',
+                        data: [overallChartData.passPrepared, overallChartData.passUnprepared],
+                        backgroundColor: '#92D050',
+                        borderColor: '#92D050',
+                        borderWidth: 1
+                    }, {
+                        label: 'Did Not Pass',
+                        data: [overallChartData.failPrepared, overallChartData.failUnprepared],
+                        backgroundColor: '#FF0000',
+                        borderColor: '#FF0000',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Percentage of Employees'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                },
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2) + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Overall Assessment Outcomes'
+                        },
+                        datalabels: {
+                            color: 'white',
+                            font: {
+                                weight: 'bold'
+                            },
+                            formatter: function(value, context) {
+                                const datasetIndex = context.datasetIndex;
+                                const dataIndex = context.dataIndex;
+                                let count = 0;
+                                if (dataIndex === 0) { // Prepared
+                                    if (datasetIndex === 0) {
+                                        count = overallChartRawData.passPrepared;
+                                    } else {
+                                        count = overallChartRawData.failPrepared;
+                                    }
+                                } else { // Unprepared
+                                    if (datasetIndex === 0) {
+                                        count = overallChartRawData.passUnprepared;
+                                    } else {
+                                        count = overallChartRawData.failUnprepared;
+                                    }
+                                }
+                                return count;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createJobBandChart(chartId, title, data, rawData) {
+            const ctx = document.getElementById(chartId).getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Prepared', 'Unprepared'],
+                    datasets: [{
+                        label: 'Passed',
+                        data: [data.passPrepared, data.passUnprepared],
+                        backgroundColor: '#92D050'
+                    }, {
+                        label: 'Failed',
+                        data: [data.failPrepared, data.failUnprepared],
+                        backgroundColor: '#FF0000'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Percentage of Employees'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                },
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2) + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: title
+                        },
+                         datalabels: {
+                            color: 'white',
+                            font: {
+                                weight: 'bold'
+                            },
+                            formatter: function(value, context) {
+                                const datasetIndex = context.datasetIndex;
+                                const dataIndex = context.dataIndex;
+                                let count = 0;
+                                if (dataIndex === 0) { // Prepared
+                                    if (datasetIndex === 0) {
+                                        count = rawData.passPrepared;
+                                    } else {
+                                        count = rawData.failPrepared;
+                                    }
+                                } else { // Unprepared
+                                    if (datasetIndex === 0) {
+                                        count = rawData.passUnprepared;
+                                    } else {
+                                        count = rawData.failUnprepared;
+                                    }
+                                }
+                                return count;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Need to load the datalabels plugin before creating charts
+        // from a CDN
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0';
+        script.onload = () => {
+            try {
+                Chart.register(ChartDataLabels);
+                createOverallChart();
+                createJobBandChart('professionalsChart', 'Professionals', professionalsData, professionalsRawData);
+                createJobBandChart('seniorProfessionalsChart', 'Senior Professionals', seniorProfessionalsData, seniorProfessionalsRawData);
+                createJobBandChart('managementChart', 'Management', managementData, managementRawData);
+                createJobBandChart('seniorManagementChart', 'Senior Management', seniorManagementData, seniorManagementRawData);
+            } catch (error) {
+                console.error("Error loading Chart.js or datalabels plugin:", error);
+            }
+        };
+        document.body.appendChild(script);
+
+    </script>
+</body>
+</html>
